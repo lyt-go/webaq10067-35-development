@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>生产图册 · 北岭图集</title>
+    <link rel="stylesheet" href="./atlas.css" />
+  </head>
+  <body data-obs-doc="atlas-primary">
+    <div class="atlas-shell">
+      <nav class="obs-nav" aria-label="文档导航">
+        <a href="/observation">返回对照工作台</a>
+        <a href="/atlas-2.html">第二张图册</a>
+        <a href="/desk.html">沿线剖面</a>
+      </nav>
+
+      <header class="atlas-head">
+        <p class="kicker" data-role="kicker">PRODUCTION ATLAS · 375 × 812</p>
+        <h1 data-role="heading">生产图册</h1>
+        <p data-role="subtitle">北岭步道图集 · 首绘后迟到本地横幅观察</p>
+        <span class="atlas-doc-tag" data-role="doc-tag">原图册 / atlas-primary</span>
+      </header>
+
+      <!-- 位置 1：顶部横幅位（首绘后约 0.8s 注入迟到本地横幅） -->
+      <div
+        class="slot"
+        data-slot="banner-top"
+        data-position="顶部横幅位"
+        elementtiming="obs-slot:banner-top"
+        aria-label="顶部横幅位插槽"
+      ></div>
+
+      <main class="atlas-body">
+        <section class="cover" aria-label="图集封面">
+          <div class="cover-art" data-position="图集封面" elementtiming="obs-cover-art">
+            <span class="art-label">北岭步道 · 生产图册封面</span>
+          </div>
+          <h2>北岭步道总览</h2>
+          <p class="cover-note">
+            375×812 移动视口下首次绘制。迟到的本地横幅不预留空间，到达后会真实推动本页内容，
+            由浏览器 PerformanceObserver 记录布局偏移与绘制时刻。
+          </p>
+        </section>
+
+        <!-- 位置 2：封面横幅位 -->
+        <div
+          class="slot"
+          data-slot="banner-cover"
+          data-position="封面横幅位"
+          elementtiming="obs-slot:banner-cover"
+          aria-label="封面横幅位插槽"
+          style="margin-top: 14px"
+        ></div>
+
+        <section class="route-list" aria-label="三段观察路线">
+          <h3>三段观察路线</h3>
+          <!-- 位置 3：路线卡片位（横幅插入列表顶部） -->
+          <div
+            class="slot"
+            data-slot="route-card"
+            data-position="路线卡片位"
+            elementtiming="obs-slot:route-card"
+            aria-label="路线卡片位插槽"
+          ></div>
+          <ol id="route-items"></ol>
+        </section>
+      </main>
+
+      <footer class="atlas-footer">
+        生产图册 · 本地静态文档（无外部资源）<br />
+        观测数据写入同源 localStorage，供「真实偏移 × 绘制对照」工作台复测领取
+      </footer>
+
+      <p id="obs-status" class="obs-status" data-testid="atlas-obs-status" data-state="pending">
+        页面首绘中，观测探针已启动…
+      </p>
+
+      <div class="atlas-controls" aria-label="图册重放控件">
+        <button type="button" class="primary" data-obs-control="replay-top" data-testid="replay-top-banner">
+          重放顶部横幅
+        </button>
+        <button type="button" data-obs-control="replay-all" data-testid="replay-all-atlas">
+          重新绘制图册
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="./obs-probe.js"></script>
+    <script type="module" src="./atlas-page.js"></script>
+  </body>
+</html>

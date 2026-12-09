@@ -6,6 +6,14 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
+        <RouterLink
+          v-if="meta.key === 'layout' || meta.key === 'paint'"
+          :to="'/observation'"
+          class="btn primary"
+          data-testid="goto-observation"
+        >
+          真实偏移×绘制对照
+        </RouterLink>
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
@@ -30,6 +38,11 @@
         <strong class="stat-value">{{ item.value }}</strong>
       </article>
     </div>
+
+    <ObservationConsole
+      v-if="meta.key === 'layout' || meta.key === 'paint'"
+      :focus-module="meta.key === 'paint' ? 'paint' : 'layout'"
+    />
 
     <div v-if="crossModuleData" class="cross-module-panel">
       <h3>跨模块关联分析</h3>
@@ -146,6 +159,7 @@ import {
   resetModule as resetModuleService,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
+import ObservationConsole from '@/components/ObservationConsole.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
@@ -366,5 +380,11 @@ onMounted(reload)
 }
 .page-actions button {
   margin-right: 6px;
+}
+.page-actions a.btn {
+  margin-right: 6px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
 }
 </style>

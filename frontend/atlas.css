@@ -1,0 +1,179 @@
+/* 生产图册 / 第二张图册共用样式：固定 375 移动图册版式，迟到横幅注入会真实推动后续内容。 */
+:root {
+  --atlas-ink: #17251f;
+  --atlas-green: #173c32;
+  --atlas-leaf: #708c70;
+  --atlas-paper: #f2f5f0;
+  --atlas-card: #ffffff;
+  --atlas-banner: #b45309;
+  --atlas-banner-bg: #fef3c7;
+  --atlas-line: #cfdbd5;
+  --atlas-blue: #1f6feb;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #dfe7e1;
+  color: var(--atlas-ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Inter", sans-serif;
+}
+.atlas-shell {
+  width: 100%;
+  max-width: 375px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--atlas-paper);
+  position: relative;
+  padding-bottom: 84px;
+  box-shadow: 0 0 24px rgb(23 60 50 / 18%);
+}
+.atlas-head {
+  background: var(--atlas-green);
+  color: #f3f8f4;
+  padding: 18px 16px 16px;
+}
+.atlas-head .kicker {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #b9d2c4;
+  margin: 0 0 6px;
+}
+.atlas-head h1 { font-size: 24px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.02em; }
+.atlas-head p { margin: 0; font-size: 12px; color: #d5e4db; line-height: 1.6; }
+.atlas-doc-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  background: rgb(255 255 255 / 12%);
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+/* 迟到横幅的挂载插槽：首绘时为空（高度 0），横幅到达后撑开并推动后续节点。 */
+.slot { width: 100%; }
+.local-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 12px 0;
+  padding: 12px 12px;
+  border-radius: 10px;
+  background: var(--atlas-banner-bg);
+  border: 1px solid #f5d488;
+  color: #7c4a03;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 6px 16px rgb(180 83 9 / 14%);
+  animation: banner-in 0.18s ease-out;
+}
+.local-banner .banner-tag {
+  flex: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--atlas-banner);
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+.local-banner .banner-text { min-width: 0; }
+.local-banner .banner-meta { display: block; font-size: 11px; color: #92600a; margin-top: 2px; }
+@keyframes banner-in {
+  from { opacity: 0.4; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.atlas-body { padding: 14px 12px 0; }
+.cover {
+  background: var(--atlas-card);
+  border: 1px solid var(--atlas-line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.cover-art {
+  height: 150px;
+  background:
+    linear-gradient(160deg, rgb(112 140 112 / 0.92), rgb(23 60 50 / 0.96)),
+    repeating-linear-gradient(45deg, #2f5d4c 0 12px, #274e40 12px 24px);
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  color: #eef5f0;
+}
+.cover-art .art-label { font-size: 12px; letter-spacing: 0.14em; opacity: 0.9; }
+.cover h2 { font-size: 18px; margin: 12px 14px 4px; color: #163e32; }
+.cover .cover-note { margin: 0 14px 14px; font-size: 12px; color: #50665e; line-height: 1.6; }
+.route-list {
+  margin-top: 14px;
+  background: var(--atlas-card);
+  border: 1px solid var(--atlas-line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.route-list h3 { margin: 0 0 10px; font-size: 15px; color: #163e32; }
+.route-list ol { margin: 0; padding-left: 18px; }
+.route-list li {
+  font-size: 13px;
+  color: #244238;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--atlas-line);
+  line-height: 1.5;
+}
+.route-list li:last-child { border-bottom: none; }
+.route-list .seg-meta { display: block; font-size: 11px; color: #6b8178; }
+.atlas-footer {
+  margin: 18px 12px 0;
+  font-size: 11px;
+  color: #6b8178;
+  line-height: 1.7;
+  text-align: center;
+}
+.atlas-controls {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 100%;
+  max-width: 375px;
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgb(255 255 255 / 96%);
+  border-top: 1px solid var(--atlas-line);
+  z-index: 5;
+}
+.atlas-controls button {
+  flex: 1;
+  min-height: 40px;
+  border: 1px solid #9eafa4;
+  background: #fff;
+  color: #163e32;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.atlas-controls button.primary { background: #175849; border-color: #175849; color: #fff; }
+.obs-status {
+  margin: 10px 12px 0;
+  font-size: 11px;
+  color: #50665e;
+  background: #e6ede7;
+  border-radius: 8px;
+  padding: 8px 10px;
+  line-height: 1.5;
+}
+.obs-status[data-state='complete'] { background: #dce9cc; color: #163e32; }
+.obs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px 0;
+}
+.obs-nav a {
+  font-size: 11px;
+  color: #175849;
+  text-decoration: none;
+  border: 1px solid var(--atlas-line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 4px 10px;
+}

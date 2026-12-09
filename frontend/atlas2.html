@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>第二张图册 · 北岭图集</title>
+    <link rel="stylesheet" href="./atlas.css" />
+  </head>
+  <body data-obs-doc="atlas-second">
+    <div class="atlas-shell">
+      <nav class="obs-nav" aria-label="文档导航">
+        <a href="/observation">返回对照工作台</a>
+        <a href="/atlas.html">生产图册（原图册）</a>
+        <a href="/desk.html">沿线剖面</a>
+      </nav>
+
+      <header class="atlas-head">
+        <p class="kicker" data-role="kicker">SECOND ATLAS · 375 × 812</p>
+        <h1 data-role="heading">第二张图册</h1>
+        <p data-role="subtitle">同一次复核并发文档 · 同名位置偏移观察</p>
+        <span class="atlas-doc-tag" data-role="doc-tag">并发文档 / atlas-second</span>
+      </header>
+
+      <!-- 与生产图册同名的位置：顶部横幅位 -->
+      <div
+        class="slot"
+        data-slot="banner-top"
+        data-position="顶部横幅位"
+        elementtiming="obs-slot:banner-top"
+        aria-label="顶部横幅位插槽"
+      ></div>
+
+      <main class="atlas-body">
+        <section class="cover" aria-label="图集封面">
+          <div class="cover-art" data-position="图集封面" elementtiming="obs-cover-art">
+            <span class="art-label">北岭步道 · 第二张图册封面</span>
+          </div>
+          <h2>北岭步道总览（第二张）</h2>
+          <p class="cover-note">
+            本页与生产图册在相同的同名位置出现偏移，但它是独立文档（atlas-second）。
+            并发复核时，本页的首绘与绘制证据不得用于补充生产图册的原领取。
+          </p>
+        </section>
+
+        <!-- 同名位置：封面横幅位 -->
+        <div
+          class="slot"
+          data-slot="banner-cover"
+          data-position="封面横幅位"
+          elementtiming="obs-slot:banner-cover"
+          aria-label="封面横幅位插槽"
+          style="margin-top: 14px"
+        ></div>
+
+        <section class="route-list" aria-label="三段观察路线">
+          <h3>三段观察路线</h3>
+          <!-- 同名位置：路线卡片位 -->
+          <div
+            class="slot"
+            data-slot="route-card"
+            data-position="路线卡片位"
+            elementtiming="obs-slot:route-card"
+            aria-label="路线卡片位插槽"
+          ></div>
+          <ol id="route-items"></ol>
+        </section>
+      </main>
+
+      <footer class="atlas-footer">
+        第二张图册 · 独立本地文档（无外部资源）<br />
+        记录 docId=atlas-second，与生产图册证据严格隔离
+      </footer>
+
+      <p id="obs-status" class="obs-status" data-testid="atlas2-obs-status" data-state="pending">
+        第二张图册首绘中，观测探针已启动…
+      </p>
+
+      <div class="atlas-controls" aria-label="图册重放控件">
+        <button type="button" class="primary" data-obs-control="replay-top" data-testid="replay-top-banner-2">
+          重放顶部横幅
+        </button>
+        <button type="button" data-obs-control="replay-all" data-testid="replay-all-atlas-2">
+          重新绘制图册
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="./obs-probe.js"></script>
+    <script type="module" src="./atlas-page.js"></script>
+  </body>
+</html>

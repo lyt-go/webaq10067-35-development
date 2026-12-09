@@ -19,7 +19,15 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    rollupOptions: { input: { app: 'index.html', desk: 'desk.html' } },
+    rollupOptions: {
+      input: {
+        app: 'index.html',
+        desk: 'desk.html',
+        atlas: 'atlas.html',
+        atlasSecond: 'atlas-2.html',
+        atlas2Alias: 'atlas2.html',
+      },
+    },
     sourcemap: false,
   },
 })
